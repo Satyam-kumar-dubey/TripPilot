@@ -6,6 +6,7 @@ import certifi
 from dotenv import load_dotenv
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_groq import ChatGroq
+from langchain_openai import ChatOpenAI
 
 
 # ==========================================
@@ -46,9 +47,10 @@ WEATHER_ENV["OPENWEATHER_API_KEY"] = (
 # LLM
 # ==========================================
 
-llm = ChatGroq(
-    model="openai/gpt-oss-120b",
-    api_key=GROQ_API_KEY
+llm = ChatOpenAI(
+    model="gpt-4.1",
+    temperature=0,
+    api_key=os.getenv("OPENAI_API_KEY")
 )
 
 

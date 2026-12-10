@@ -13,6 +13,7 @@ import uuid
 import asyncio
 import psycopg
 from psycopg.rows import dict_row
+from langchain_openai import ChatOpenAI
 
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.postgres import PostgresSaver
@@ -52,9 +53,10 @@ if not GROQ_API_KEY:
 # LLM
 # =========================
 
-llm = ChatGroq(
-    model="openai/gpt-oss-120b",
-    api_key=GROQ_API_KEY
+llm = ChatOpenAI(
+    model="gpt-4.1",
+    temperature=0,
+    api_key=os.getenv("OPENAI_API_KEY")
 )
 
 
