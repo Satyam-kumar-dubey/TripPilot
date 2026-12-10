@@ -11,7 +11,7 @@ os.environ["REQUESTS_CA_BUNDLE"] = certifi.where()
 from typing import TypedDict, Annotated
 import operator
 import uuid
-
+import asyncio
 import psycopg
 from psycopg.rows import dict_row
 

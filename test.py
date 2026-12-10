@@ -1,15 +1,7 @@
 
-from tools.tavily_tool import tavily_search
-from tools.flight_tool import search_flights
-from backend import run_travel_agent
+from mcp_client_test import tavily_mcp_search
+import asyncio
 
-query = input("Enter Your next Trip: ")
-
-res = run_travel_agent(
-    user_input= query,
-    thread_id="abc123"
-)
-
-print("\n FINAL RESPONSE: \n")
-print(res["answer"])
-
+if __name__ == "__main__":
+    query = "Give me info about Gen AI"
+    asyncio.run(tavily_mcp_search(query))
